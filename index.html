@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Freelancer Hub — The ultimate all-in-one platform for independent professionals. Showcase your portfolio, attract clients, and grow your personal brand.">
+    <meta name="keywords" content="freelancer, portfolio, hire freelancer, web development, UI/UX design, branding, digital marketing">
+    <meta name="author" content="Freelancer Hub">
+    <meta property="og:title" content="Freelancer Hub — Premium Freelance Platform">
+    <meta property="og:description" content="Showcase your skills, attract clients, and grow your personal brand online.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://picsum.photos/seed/freelance-og/1200/630.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Freelancer Hub — Premium Freelance Platform</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: { display: ['var(--font-display)'], body: ['var(--font-body)'] }
+            }
+        }
+    }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Freelancer Hub",
+        "description": "Premium all-in-one platform for independent professionals",
+        "url": "https://freelancerhub.com",
+        "serviceType": ["Web Development", "UI/UX Design", "Brand Identity", "Digital Marketing"],
+        "areaServed": "Worldwide"
+    }
+    </script>
+
+    <style>
+        /* ===== CSS Variables & Theme ===== */
+        :root {
+            --bg: #0a0a0a;
+            --bg-alt: #101010;
+            --bg-card: #161616;
+            --fg: #f5f0e8;
+            --fg-muted: #9a9388;
+            --accent: #d4a853;
+            --accent-light: #e8c876;
+            --accent-dark: #b08a3a;
+            --border: #222222;
+            --success: #5eead4;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 20px;
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        [data-theme="light"] {
+            --bg: #faf8f5;
+            --bg-alt: #f0ece5;
+            --bg-card: #ffffff;
+            --fg: #1a1714;
+            --fg-muted: #7a756e;
+            --border: #ddd7ce;
+        }
+
+        /* ===== Base ===== */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-body);
+            font-weight: 400;
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background var(--transition), color var(--transition);
+        }
+        ::selection { background: var(--accent); color: #0a0a0a; }
+        a { color: var(--accent); text-decoration: none; transition: color var(--transition); }
+        a:hover { color: var(--accent-light); }
+        img { max-width: 100%; display: block; }
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; }
+
+        /* Override Bootstrap form styles for dark theme */
+        .form-control, .form-select {
+            background: var(--bg-alt) !important;
+            border: 1px solid var(--border) !important;
+            color: var(--fg) !important;
+            border-radius: var(--radius-sm) !important;
+            font-family: var(--font-body);
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 3px rgba(212,168,83,0.15) !important;
+        }
+        .form-control::placeholder { color: var(--fg-muted); opacity: 0.6; }
+        .form-label { color: var(--fg); font-weight: 500; font-size: 0.875rem; }
+
+        /* ===== Navigation ===== */
+        .site-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1.25rem 0;
+            transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+        }
+        .site-nav.scrolled {
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(16px);
+            padding: 0.75rem 0;
+            box-shadow: 0 1px 0 var(--border);
+        }
+        [data-theme="light"] .site-nav.scrolled {
+            background: rgba(250,248,245,0.92);
+        }
+        .nav-link-custom {
+            color: var(--fg-muted) !important;
+            font-weight: 500; font-size: 0.9rem; letter-spacing: 0.02em;
+            position: relative; padding: 0.25rem 0 !important;
+            transition: color var(--transition);
+        }
+        .nav-link-custom::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: width var(--transition);
+        }
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: var(--fg) !important;
+        }
+        .nav-link-custom:hover::after, .nav-link-custom.active::after { width: 100%; }
+
+        /* ===== Hero ===== */
+        .hero-section {
+            position: relative; min-height: 100vh; display: flex; align-items: center;
+            overflow: hidden;
+        }
+        .hero-canvas { position: absolute; inset: 0; z-index: 1; }
+        .hero-bg-img {
+            position: absolute; inset: 0; z-index: 0;
+            background: url('https://picsum.photos/seed/freelance-hero-dark/1920/1080.jpg') center/cover no-repeat;
+            animation: kenBurns 25s ease-in-out infinite alternate;
+            opacity: 0.18;
+        }
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: 1;
+            background: linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.85) 60%, var(--bg) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-tagline {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900; line-height: 1.08; letter-spacing: -0.02em;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light), #f0d78c);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-entrance { opacity: 0; animation: heroFadeUp 1s ease forwards; }
+        .hero-entrance-d1 { animation-delay: 0.15s; }
+        .hero-entrance-d2 { animation-delay: 0.3s; }
+        .hero-entrance-d3 { animation-delay: 0.5s; }
+        .hero-entrance-d4 { animation-delay: 0.7s; }
+        @keyframes heroFadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2;
+            display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+        }
+        .scroll-line {
+            width: 1px; height: 48px; background: var(--border); position: relative; overflow: hidden;
+        }
+        .scroll-line::after {
+            content: ''; position: absolute; top: -100%; left: 0; width: 100%; height: 50%;
+            background: var(--accent); animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0% { top: -50%; } 100% { top: 150%; }
+        }
+
+        /* ===== Buttons ===== */
+        .btn-primary-custom {
+            background: var(--accent); color: #0a0a0a; border: none;
+            padding: 0.85rem 2rem; border-radius: var(--radius-sm);
+            font-weight: 600; font-size: 0.95rem; letter-spacing: 0.02em;
+            transition: all var(--transition); cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-primary-custom:hover {
+            background: var(--accent-light); color: #0a0a0a;
+            transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,83,0.25);
+        }
+        .btn-outline-custom {
+            background: transparent; color: var(--fg);
+            border: 1.5px solid var(--border); padding: 0.8rem 2rem; border-radius: var(--radius-sm);
+            font-weight: 500; font-size: 0.95rem; transition: all var(--transition); cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+        }
+        .btn-outline-custom:hover {
+            border-color: var(--accent); color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ===== Section Common ===== */
+        .section-label {
+            font-family: var(--font-body); font-weight: 600; font-size: 0.8rem;
+            letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            color: var(--fg-muted); max-width: 560px; font-size: 1.05rem;
+        }
+        .section-divider {
+            width: 60px; height: 3px; background: var(--accent);
+            border-radius: 2px; margin: 1.5rem 0;
+        }
+
+        /* ===== Stats ===== */
+        .stat-card {
+            text-align: center; padding: 2rem 1rem;
+            border-right: 1px solid var(--border);
+            transition: background var(--transition);
+        }
+        .stat-card:last-child { border-right: none; }
+        .stat-number {
+            font-family: var(--font-display); font-size: 2.75rem; font-weight: 900;
+            color: var(--accent); line-height: 1;
+        }
+        .stat-label { color: var(--fg-muted); font-size: 0.9rem; margin-top: 0.5rem; font-weight: 500; }
+
+        /* ===== Service Cards ===== */
+        .service-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 2.25rem 2rem;
+            transition: all var(--transition); position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transform: scaleX(0); transform-origin: left; transition: transform var(--transition);
+        }
+        .service-card:hover {
+            border-color: rgba(212,168,83,0.3);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-icon {
+            width: 56px; height: 56px; border-radius: var(--radius);
+            background: rgba(212,168,83,0.1); display: flex; align-items: center; justify-content: center;
+            font-size: 1.35rem; color: var(--accent); margin-bottom: 1.25rem;
+            transition: all var(--transition);
+        }
+        .service-card:hover .service-icon {
+            background: var(--accent); color: #0a0a0a;
+        }
+
+        /* ===== Portfolio ===== */
+        .filter-btn {
+            padding: 0.5rem 1.25rem; border: 1px solid var(--border); border-radius: 100px;
+            background: transparent; color: var(--fg-muted); font-weight: 500; font-size: 0.875rem;
+            cursor: pointer; transition: all var(--transition); font-family: var(--font-body);
+        }
+        .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .filter-btn.active {
+            background: var(--accent); color: #0a0a0a; border-color: var(--accent);
+        }
+        .portfolio-item {
+            border-radius: var(--radius); overflow: hidden; position: relative; cursor: pointer;
+            aspect-ratio: 4/3; transition: all var(--transition);
+        }
+        .portfolio-item.tall { aspect-ratio: 3/4; }
+        .portfolio-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .portfolio-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(10,10,10,0.9) 100%);
+            opacity: 0; transition: opacity var(--transition);
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem;
+        }
+        .portfolio-item:hover img { transform: scale(1.08); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-tag {
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem;
+        }
+
+        /* ===== Lightbox ===== */
+        .lightbox-overlay {
+            position: fixed; inset: 0; z-index: 2000;
+            background: rgba(0,0,0,0.95); backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: all 0.4s ease;
+        }
+        .lightbox-overlay.active { opacity: 1; visibility: visible; }
+        .lightbox-img {
+            max-width: 85vw; max-height: 80vh; border-radius: var(--radius);
+            transform: scale(0.9); transition: transform 0.4s ease;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+        }
+        .lightbox-overlay.active .lightbox-img { transform: scale(1); }
+        .lightbox-close {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            width: 48px; height: 48px; border-radius: 50%;
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; font-size: 1.2rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all var(--transition);
+        }
+        .lightbox-close:hover { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 52px; height: 52px; border-radius: 50%;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; font-size: 1.1rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all var(--transition);
+        }
+        .lightbox-nav:hover { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+        .lightbox-prev { left: 1.5rem; }
+        .lightbox-next { right: 1.5rem; }
+        .lightbox-info {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            text-align: center; color: #fff;
+        }
+
+        /* ===== Testimonials ===== */
+        .testimonial-track {
+            display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .testimonial-slide {
+            min-width: 100%; padding: 0 1rem;
+        }
+        .testimonial-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 2.5rem;
+            max-width: 720px; margin: 0 auto; position: relative;
+        }
+        .testimonial-quote-mark {
+            font-family: var(--font-display); font-size: 5rem; line-height: 1;
+            color: var(--accent); opacity: 0.2; position: absolute; top: 0.5rem; left: 1.5rem;
+        }
+        .testimonial-dots { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
+        .testimonial-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: var(--border); border: none; cursor: pointer;
+            transition: all var(--transition);
+        }
+        .testimonial-dot.active { background: var(--accent); width: 28px; border-radius: 5px; }
+        .testimonial-arrow {
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--bg-card); border: 1px solid var(--border);
+            color: var(--fg); cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            transition: all var(--transition);
+        }
+        .testimonial-arrow:hover { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
+        /* ===== Blog ===== */
+        .blog-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); overflow: hidden;
+            transition: all var(--transition);
+        }
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+            border-color: rgba(212,168,83,0.2);
+        }
+        .blog-img-wrap {
+            overflow: hidden; aspect-ratio: 16/10;
+        }
+        .blog-card img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .blog-card:hover img { transform: scale(1.06); }
+        .blog-category {
+            display: inline-block; padding: 0.25rem 0.75rem;
+            background: rgba(212,168,83,0.12); color: var(--accent);
+            border-radius: 100px; font-size: 0.72rem; font-weight: 600;
+            letter-spacing: 0.06em; text-transform: uppercase;
+        }
+
+        /* ===== Calendar ===== */
+        .calendar-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .calendar-nav {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: var(--bg-alt); border: 1px solid var(--border);
+            color: var(--fg); cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            transition: all var(--transition); font-size: 0.85rem;
+        }
+        .calendar-nav:hover { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+        .calendar-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+        }
+        .calendar-day-header {
+            text-align: center; font-size: 0.7rem; font-weight: 600;
+            color: var(--fg-muted); padding: 0.5rem 0; text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .calendar-day {
+            text-align: center; padding: 0.55rem 0; border-radius: var(--radius-sm);
+            font-size: 0.85rem; cursor: pointer; transition: all var(--transition);
+            color: var(--fg); font-weight: 500;
+        }
+        .calendar-day:hover:not(.disabled):not(.empty) {
+            background: rgba(212,168,83,0.12); color: var(--accent);
+        }
+        .calendar-day.selected { background: var(--accent); color: #0a0a0a; font-weight: 700; }
+        .calendar-day.today { border: 1.5px solid var(--accent); }
+        .calendar-day.disabled { color: var(--border); cursor: default; }
+        .calendar-day.empty { cursor: default; }
+        .time-slots { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .time-slot {
+            padding: 0.4rem 0.9rem; border: 1px solid var(--border);
+            border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 500;
+            cursor: pointer; transition: all var(--transition);
+            background: transparent; color: var(--fg); font-family: var(--font-body);
+        }
+        .time-slot:hover { border-color: var(--accent); color: var(--accent); }
+        .time-slot.selected { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
+        /* ===== Footer ===== */
+        .footer-link {
+            color: var(--fg-muted); font-size: 0.9rem; transition: color var(--transition);
+            display: inline-block; padding: 0.15rem 0;
+        }
+        .footer-link:hover { color: var(--accent); }
+        .social-icon {
+            width: 42px; height: 42px; border-radius: 50%;
+            border: 1px solid var(--border); display: flex;
+            align-items: center; justify-content: center;
+            color: var(--fg-muted); transition: all var(--transition);
+            font-size: 0.95rem;
+        }
+        .social-icon:hover {
+            background: var(--accent); color: #0a0a0a; border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* ===== Customization Panel ===== */
+        .customize-trigger {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 1500;
+            width: 52px; height: 52px; border-radius: 50%;
+            background: var(--accent); color: #0a0a0a; border: none;
+            font-size: 1.2rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 24px rgba(212,168,83,0.3);
+            transition: all var(--transition);
+        }
+        .customize-trigger:hover { transform: scale(1.1) rotate(30deg); }
+        .customize-panel {
+            position: fixed; top: 0; right: -360px; bottom: 0; z-index: 1500;
+            width: 340px; background: var(--bg-card);
+            border-left: 1px solid var(--border);
+            padding: 2rem 1.5rem; overflow-y: auto;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .customize-panel.open { right: 0; }
+        .customize-panel label {
+            display: block; color: var(--fg-muted); font-size: 0.8rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+            margin-bottom: 0.5rem; margin-top: 1.25rem;
+        }
+        .customize-panel label:first-child { margin-top: 0; }
+        .customize-panel input[type="color"] {
+            width: 100%; height: 44px; border: 1px solid var(--border);
+            border-radius: var(--radius-sm); background: var(--bg-alt);
+            cursor: pointer; padding: 4px;
+        }
+        .customize-panel select {
+            width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--border);
+            border-radius: var(--radius-sm); background: var(--bg-alt);
+            color: var(--fg); font-family: var(--font-body); font-size: 0.9rem;
+        }
+        .customize-panel input[type="range"] {
+            width: 100%; accent-color: var(--accent);
+        }
+        .customize-backdrop {
+            position: fixed; inset: 0; z-index: 1499;
+            background: rgba(0,0,0,0.5); opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .customize-backdrop.active { opacity: 1; visibility: visible; }
+
+        /* ===== Toast ===== */
+        .toast-notification {
+            position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card); border: 1px solid var(--accent);
+            color: var(--fg); padding: 1rem 2rem; border-radius: var(--radius);
+            font-weight: 500; z-index: 3000; opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+        .toast-notification.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* ===== Back to Top ===== */
+        .back-to-top {
+            position: fixed; bottom: 2rem; left: 2rem; z-index: 1000;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: var(--bg-card); border: 1px solid var(--border);
+            color: var(--fg); cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transform: translateY(10px);
+            transition: all var(--transition); font-size: 0.9rem;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top:hover { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
+        /* ===== Scroll Reveal ===== */
+        .reveal {
+            opacity: 0; transform: translateY(32px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.revealed { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.08s; }
+        .reveal-d2 { transition-delay: 0.16s; }
+        .reveal-d3 { transition-delay: 0.24s; }
+        .reveal-d4 { transition-delay: 0.32s; }
+        .reveal-d5 { transition-delay: 0.4s; }
+        .reveal-d6 { transition-delay: 0.48s; }
+
+        /* ===== Mobile Menu ===== */
+        .mobile-menu {
+            position: fixed; inset: 0; z-index: 1100;
+            background: rgba(10,10,10,0.98); backdrop-filter: blur(20px);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 1.5rem; opacity: 0; visibility: hidden;
+            transition: all 0.4s ease;
+        }
+        .mobile-menu.open { opacity: 1; visibility: visible; }
+        .mobile-menu a {
+            font-family: var(--font-display); font-size: 1.75rem; color: var(--fg);
+            font-weight: 600; transition: color var(--transition);
+        }
+        .mobile-menu a:hover { color: var(--accent); }
+        .mobile-close {
+            position: absolute; top: 1.5rem; right: 1.5rem;
+            width: 48px; height: 48px; border: 1px solid var(--border);
+            border-radius: 50%; background: transparent; color: var(--fg);
+            font-size: 1.2rem; cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            transition: all var(--transition);
+        }
+        .mobile-close:hover { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+
+        /* ===== Hamburger ===== */
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer; padding: 4px;
+        }
+        .hamburger span {
+            width: 24px; height: 2px; background: var(--fg);
+            transition: all var(--transition); border-radius: 1px;
+        }
+        @media (max-width: 991px) {
+            .hamburger { display: flex; }
+            .desktop-nav { display: none !important; }
+            .stat-card { border-right: none; border-bottom: 1px solid var(--border); }
+            .stat-card:last-child { border-bottom: none; }
+        }
+
+        /* ===== Reduced Motion ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ===== Stars ===== */
+        .stars { color: var(--accent); font-size: 0.85rem; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Navigation ===== -->
+    <nav class="site-nav" id="siteNav">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-4 col-lg-3">
+                    <a href="#" style="font-family:var(--font-display);font-size:1.4rem;font-weight:900;color:var(--fg);letter-spacing:-0.02em;">
+                        Freelancer<span style="color:var(--accent)">Hub</span>
+                    </a>
+                </div>
+                <div class="col-4 col-lg-6 text-end text-lg-center desktop-nav" style="display:flex;">
+                    <div class="d-flex gap-4 justify-content-end justify-content-lg-center w-100">
+                        <a href="#services" class="nav-link-custom">Services</a>
+                        <a href="#portfolio" class="nav-link-custom">Portfolio</a>
+                        <a href="#testimonials" class="nav-link-custom">Testimonials</a>
+                        <a href="#blog" class="nav-link-custom">Blog</a>
+                        <a href="#contact" class="nav-link-custom">Contact</a>
+                    </div>
+                </div>
+                <div class="col-4 col-lg-3 text-end">
+                    <a href="#contact" class="btn-primary-custom d-none d-lg-inline-flex" style="padding:0.6rem 1.5rem;font-size:0.85rem;">Hire Me</a>
+                    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== Mobile Menu ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" id="mobileClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#portfolio" class="mobile-link">Portfolio</a>
+        <a href="#testimonials" class="mobile-link">Testimonials</a>
+        <a href="#blog" class="mobile-link">Blog</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- ===== Hero Section ===== -->
+    <section class="hero-section" id="hero">
+        <div class="hero-bg-img"></div>
+        <div class="hero-overlay"></div>
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="container hero-content">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <p class="section-label hero-entrance hero-entrance-d1">Independent Professional</p>
+                    <h1 class="hero-tagline hero-entrance hero-entrance-d2">
+                        Crafting Digital<br>
+                        <span class="gradient-text">Experiences</span> That<br>
+                        Drive Results
+                    </h1>
+                    <p class="hero-entrance hero-entrance-d3" style="color:var(--fg-muted);font-size:1.15rem;max-width:540px;margin:1.5rem auto 0;">
+                        Full-stack freelance designer and developer helping brands stand out with purposeful, high-impact digital solutions.
+                    </p>
+                    <div class="hero-entrance hero-entrance-d4 d-flex gap-3 justify-content-center mt-4 flex-wrap">
+                        <a href="#portfolio" class="btn-primary-custom"><i class="fa-solid fa-arrow-right"></i> View My Work</a>
+                        <a href="#contact" class="btn-outline-custom"><i class="fa-regular fa-calendar"></i> Book a Call</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator hero-entrance hero-entrance-d4">
+            <span style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--fg-muted);font-weight:600;">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ===== Stats Bar ===== -->
+    <section style="background:var(--bg-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card reveal">
+                        <div class="stat-number" data-target="240" data-suffix="+">0</div>
+                        <div class="stat-label">Projects Delivered</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card reveal reveal-d1">
+                        <div class="stat-number" data-target="180" data-suffix="+">0</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card reveal reveal-d2">
+                        <div class="stat-number" data-target="15" data-suffix="">0</div>
+                        <div class="stat-label">Awards Won</div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="stat-card reveal reveal-d3">
+                        <div class="stat-number" data-target="8" data-suffix="+">0</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- ===== Services Section ===== -->
+        <section id="services" style="padding:6rem 0;">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <p class="section-label reveal">What I Offer</p>
+                    <h2 class="section-title reveal reveal-d1">Services Tailored to<br><span class="gradient-text">Your Vision</span></h2>
+                    <div class="section-divider reveal reveal-d2" style="margin:1.5rem auto;"></div>
+                    <p class="section-subtitle reveal reveal-d2 mx-auto">From concept to launch, I deliver end-to-end solutions that elevate brands and drive measurable growth.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4 reveal reveal-d1">
+                        <div class="service-card h-100">
+                            <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                            <h3 style="font-size:1.25rem;margin-bottom:0.75rem;">Web Development</h3>
+                            <p style="color:var(--fg-muted);font-size:0.92rem;margin-bottom:1.25rem;">High-performance websites and web applications built with modern frameworks, optimized for speed and scalability.</p>
+                            <a href="#contact" style="font-weight:600;font-size:0.88rem;">Learn More <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;margin-left:4px;"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d2">
+                        <div class="service-card h-100">
+                            <div class="service-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                            <h3 style="font-size:1.25rem;margin-bottom:0.75rem;">UI/UX Design</h3>
+                            <p style="color:var(--fg-muted);font-size:0.92rem;margin-bottom:1.25rem;">User-centered interfaces that blend aesthetics with functionality, creating intuitive experiences that convert.</p>
+                            <a href="#contact" style="font-weight:600;font-size:0.88rem;">Learn More <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;margin-left:4px;"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d3">
+                        <div class="service-card h-100">
+                            <div class="service-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                            <h3 style="font-size:1.25rem;margin-bottom:0.75rem;">Brand Identity</h3>
+                            <p style="color:var(--fg-muted);font-size:0.92rem;margin-bottom:1.25rem;">Comprehensive branding systems — logos, color palettes, typography, and guidelines that tell your story.</p>
+                            <a href="#contact" style="font-weight:600;font-size:0.88rem;">Learn More <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;margin-left:4px;"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d4">
+                        <div class="service-card h-100">
+                            <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+                            <h3 style="font-size:1.25rem;margin-bottom:0.75rem;">Digital Marketing</h3>
+                            <p style="color:var(--fg-muted);font-size:0.92rem;margin-bottom:1.25rem;">Data-driven strategies across SEO, paid media, and social channels to maximize your online reach.</p>
+                            <a href="#contact" style="font-weight:600;font-size:0.88rem;">Learn More <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;margin-left:4px;"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d5">
+                        <div class="service-card h-100">
+                            <div class="service-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+                            <h3 style="font-size:1.25rem;margin-bottom:0.75rem;">Content Creation</h3>
+                            <p style="color:var(--fg-muted);font-size:0.92rem;margin-bottom:1.25rem;">Compelling copy, visual assets, and multimedia content that engages audiences and builds authority.</p>
+                            <a href="#contact" style="font-weight:600;font-size:0.88rem;">Learn More <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;margin-left:4px;"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d6">
+                        <div class="service-card h-100">
+                            <div class="service-icon"><i class="fa-solid fa-camera"></i></div>
+                            <h3 style="font-size:1.25rem;margin-bottom:0.75rem;">Photography</h3>
+                            <p style="color:var(--fg-muted);font-size:0.92rem;margin-bottom:1.25rem;">Professional product, lifestyle, and event photography that captures your brand's essence with precision.</p>
+                            <a href="#contact" style="font-weight:600;font-size:0.88rem;">Learn More <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;margin-left:4px;"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Portfolio Section ===== -->
+        <section id="portfolio" style="padding:6rem 0;background:var(--bg-alt);">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <p class="section-label reveal">Selected Work</p>
+                    <h2 class="section-title reveal reveal-d1">Portfolio That<br><span class="gradient-text">Speaks Volumes</span></h2>
+                    <div class="section-divider reveal reveal-d2" style="margin:1.5rem auto;"></div>
+                </div>
+                <div class="d-flex gap-2 justify-content-center flex-wrap mb-4 reveal reveal-d2">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="web">Web</button>
+                    <button class="filter-btn" data-filter="brand">Brand</button>
+                    <button class="filter-btn" data-filter="photo">Photo</button>
+                </div>
+                <div class="row g-4" id="portfolioGrid">
+                    <div class="col-md-6 col-lg-4 reveal reveal-d1" data-category="web">
+                        <div class="portfolio-item" data-index="0">
+                            <img src="https://picsum.photos/seed/proj-ecom/800/600.jpg" alt="E-Commerce Platform" loading="lazy">
+                            <div class="portfolio-overlay">
+                                <span class="portfolio-tag">Web Development</span>
+                                <h4 style="color:#fff;font-size:1.15rem;margin-bottom:0.15rem;">E-Commerce Platform</h4>
+                                <span style="color:rgba(255,255,255,0.6);font-size:0.85rem;">Full-stack marketplace</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d2" data-category="brand">
+                        <div class="portfolio-item tall" data-index="1">
+                            <img src="https://picsum.photos/seed/proj-restaurant/800/1000.jpg" alt="Restaurant Branding" loading="lazy">
+                            <div class="portfolio-overlay">
+                                <span class="portfolio-tag">Brand Identity</span>
+                                <h4 style="color:#fff;font-size:1.15rem;margin-bottom:0.15rem;">Savor Restaurant</h4>
+                                <span style="color:rgba(255,255,255,0.6);font-size:0.85rem;">Complete rebrand</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d3" data-category="web">
+                        <div class="portfolio-item" data-index="2">
+                            <img src="https://picsum.photos/seed/proj-portfolio/800/600.jpg" alt="Portfolio Website" loading="lazy">
+                            <div class="portfolio-overlay">
+                                <span class="portfolio-tag">Web Design</span>
+                                <h4 style="color:#fff;font-size:1.15rem;margin-bottom:0.15rem;">Architect Portfolio</h4>
+                                <span style="color:rgba(255,255,255,0.6);font-size:0.85rem;">Minimal showcase site</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d1" data-category="photo">
+                        <div class="portfolio-item" data-index="3">
+                            <img src="https://picsum.photos/seed/proj-product/800/600.jpg" alt="Product Photography" loading="lazy">
+                            <div class="portfolio-overlay">
+                                <span class="portfolio-tag">Photography</span>
+                                <h4 style="color:#fff;font-size:1.15rem;margin-bottom:0.15rem;">Luxe Skincare Line</h4>
+                                <span style="color:rgba(255,255,255,0.6);font-size:0.85rem;">Product shoot & retouch</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d2" data-category="web">
+                        <div class="portfolio-item tall" data-index="4">
+                            <img src="https://picsum.photos/seed/proj-mobile/800/1000.jpg" alt="Mobile App Design" loading="lazy">
+                            <div class="portfolio-overlay">
+                                <span class="portfolio-tag">UI/UX Design</span>
+                                <h4 style="color:#fff;font-size:1.15rem;margin-bottom:0.15rem;">FinTech Mobile App</h4>
+                                <span style="color:rgba(255,255,255,0.6);font-size:0.85rem;">iOS & Android design</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d3" data-category="photo">
+                        <div class="portfolio-item" data-index="5">
+                            <img src="https://picsum.photos/seed/proj-fashion/800/600.jpg" alt="Fashion Campaign" loading="lazy">
+                            <div class="portfolio-overlay">
+                                <span class="portfolio-tag">Photography</span>
+                                <h4 style="color:#fff;font-size:1.15rem;margin-bottom:0.15rem;">Autumn Campaign</h4>
+                                <span style="color:rgba(255,255,255,0.6);font-size:0.85rem;">Editorial fashion shoot</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Testimonials Section ===== -->
+        <section id="testimonials" style="padding:6rem 0;">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <p class="section-label reveal">Client Feedback</p>
+                    <h2 class="section-title reveal reveal-d1">Words From Those<br><span class="gradient-text">I've Worked With</span></h2>
+                    <div class="section-divider reveal reveal-d2" style="margin:1.5rem auto;"></div>
+                </div>
+                <div class="reveal reveal-d2" style="max-width:800px;margin:0 auto;position:relative;">
+                    <div style="overflow:hidden;border-radius:var(--radius-lg);">
+                        <div class="testimonial-track" id="testimonialTrack">
+                            <!-- Slide 1 -->
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-quote-mark">"</div>
+                                    <div class="stars mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <p style="color:var(--fg);font-size:1.05rem;line-height:1.8;margin-bottom:1.5rem;position:relative;z-index:1;">
+                                        Working with this freelancer completely transformed our online presence. The attention to detail, strategic thinking, and flawless execution exceeded every expectation. Our conversions jumped 40% within the first month.
+                                    </p>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="https://picsum.photos/seed/avatar-sarah/80/80.jpg" alt="Sarah Mitchell" style="width:48px;height:48px;border-radius:50%;object-fit:cover;">
+                                        <div>
+                                            <div style="font-weight:600;font-size:0.95rem;">Sarah Mitchell</div>
+                                            <div style="color:var(--fg-muted);font-size:0.82rem;">CEO, TechVentures Inc.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-quote-mark">"</div>
+                                    <div class="stars mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <p style="color:var(--fg);font-size:1.05rem;line-height:1.8;margin-bottom:1.5rem;position:relative;z-index:1;">
+                                        The brand identity system delivered was nothing short of brilliant. Every element felt intentional and cohesive. Our team now has a visual language that truly represents who we are and where we're headed.
+                                    </p>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="https://picsum.photos/seed/avatar-james/80/80.jpg" alt="James Rodriguez" style="width:48px;height:48px;border-radius:50%;object-fit:cover;">
+                                        <div>
+                                            <div style="font-weight:600;font-size:0.95rem;">James Rodriguez</div>
+                                            <div style="color:var(--fg-muted);font-size:0.82rem;">Founder, Creative Pulse</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-quote-mark">"</div>
+                                    <div class="stars mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                    <p style="color:var(--fg);font-size:1.05rem;line-height:1.8;margin-bottom:1.5rem;position:relative;z-index:1;">
+                                        From the initial consultation to final delivery, the process was seamless. The UI/UX redesign of our app received overwhelmingly positive feedback from users and stakeholders alike. Truly world-class work.
+                                    </p>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="https://picsum.photos/seed/avatar-emily/80/80.jpg" alt="Emily Chen" style="width:48px;height:48px;border-radius:50%;object-fit:cover;">
+                                        <div>
+                                            <div style="font-weight:600;font-size:0.95rem;">Emily Chen</div>
+                                            <div style="color:var(--fg-muted);font-size:0.82rem;">Marketing Director, Bloom Co.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 4 -->
+                            <div class="testimonial-slide">
+                                <div class="testimonial-card">
+                                    <div class="testimonial-quote-mark">"</div>
+                                    <div class="stars mb-3"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                                    <p style="color:var(--fg);font-size:1.05rem;line-height:1.8;margin-bottom:1.5rem;position:relative;z-index:1;">
+                                        Exceptional photography that elevated our entire product line. The images captured not just products, but the lifestyle and emotion behind our brand. A true creative partner in every sense.
+                                    </p>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="https://picsum.photos/seed/avatar-david/80/80.jpg" alt="David Park" style="width:48px;height:48px;border-radius:50%;object-fit:cover;">
+                                        <div>
+                                            <div style="font-weight:600;font-size:0.95rem;">David Park</div>
+                                            <div style="color:var(--fg-muted);font-size:0.82rem;">Product Lead, Innovate Labs</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slider Controls -->
+                    <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
+                        <button class="testimonial-arrow" id="testPrev" aria-label="Previous testimonial"><i class="fa-solid fa-arrow-left"></i></button>
+                        <div class="testimonial-dots" id="testDots"></div>
+                        <button class="testimonial-arrow" id="testNext" aria-label="Next testimonial"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Blog Section ===== -->
+        <section id="blog" style="padding:6rem 0;background:var(--bg-alt);">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3">
+                    <div>
+                        <p class="section-label reveal">Insights & Ideas</p>
+                        <h2 class="section-title reveal reveal-d1">Latest From<br><span class="gradient-text">The Blog</span></h2>
+                    </div>
+                    <a href="#" class="btn-outline-custom reveal reveal-d2" style="padding:0.55rem 1.5rem;font-size:0.85rem;">View All Posts <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;"></i></a>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4 reveal reveal-d1">
+                        <article class="blog-card h-100">
+                            <div class="blog-img-wrap">
+                                <img src="https://picsum.photos/seed/blog-remote/800/500.jpg" alt="Remote Work Trends" loading="lazy">
+                            </div>
+                            <div class="p-4">
+                                <span class="blog-category">Trends</span>
+                                <h3 style="font-size:1.15rem;margin:0.75rem 0 0.5rem;"><a href="#" style="color:var(--fg);">The Future of Remote Work: Trends Shaping 2025</a></h3>
+                                <p style="color:var(--fg-muted);font-size:0.88rem;margin-bottom:1rem;">Exploring the shifts in how independent professionals collaborate, find clients, and build sustainable careers in a borderless economy.</p>
+                                <div class="d-flex align-items-center gap-2" style="font-size:0.78rem;color:var(--fg-muted);">
+                                    <i class="fa-regular fa-calendar"></i> Jan 15, 2025
+                                    <span style="margin:0 0.35rem;">·</span>
+                                    <i class="fa-regular fa-clock"></i> 6 min read
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d2">
+                        <article class="blog-card h-100">
+                            <div class="blog-img-wrap">
+                                <img src="https://picsum.photos/seed/blog-brand/800/500.jpg" alt="Personal Branding" loading="lazy">
+                            </div>
+                            <div class="p-4">
+                                <span class="blog-category">Branding</span>
+                                <h3 style="font-size:1.15rem;margin:0.75rem 0 0.5rem;"><a href="#" style="color:var(--fg);">How to Build a Personal Brand That Attracts Clients</a></h3>
+                                <p style="color:var(--fg-muted);font-size:0.88rem;margin-bottom:1rem;">A step-by-step framework for freelancers to define their positioning, craft their narrative, and become the obvious choice.</p>
+                                <div class="d-flex align-items-center gap-2" style="font-size:0.78rem;color:var(--fg-muted);">
+                                    <i class="fa-regular fa-calendar"></i> Jan 8, 2025
+                                    <span style="margin:0 0.35rem;">·</span>
+                                    <i class="fa-regular fa-clock"></i> 8 min read
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col-md-6 col-lg-4 reveal reveal-d3">
+                        <article class="blog-card h-100">
+                            <div class="blog-img-wrap">
+                                <img src="https://picsum.photos/seed/blog-design-sys/800/500.jpg" alt="Design Systems" loading="lazy">
+                            </div>
+                            <div class="p-4">
+                                <span class="blog-category">Design</span>
+                                <h3 style="font-size:1.15rem;margin:0.75rem 0 0.5rem;"><a href="#" style="color:var(--fg);">Design Systems: Why Every Freelancer Needs One</a></h3>
+                                <p style="color:var(--fg-muted);font-size:0.88rem;margin-bottom:1rem;">How a personal design system accelerates your workflow, ensures consistency, and positions you as a professional, not an amateur.</p>
+                                <div class="d-flex align-items-center gap-2" style="font-size:0.78rem;color:var(--fg-muted);">
+                                    <i class="fa-regular fa-calendar"></i> Dec 28, 2024
+                                    <span style="margin:0 0.35rem;">·</span>
+                                    <i class="fa-regular fa-clock"></i> 5 min read
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Contact Section ===== -->
+        <section id="contact" style="padding:6rem 0;">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <p class="section-label reveal">Get in Touch</p>
+                    <h2 class="section-title reveal reveal-d1">Let's Bring Your<br><span class="gradient-text">Project to Life</span></h2>
+                    <div class="section-divider reveal reveal-d2" style="margin:1.5rem auto;"></div>
+                    <p class="section-subtitle reveal reveal-d2 mx-auto">Have a project in mind? Fill out the form or pick a time on the calendar. I typically respond within 24 hours.</p>
+                </div>
+                <div class="row g-4">
+                    <!-- Contact Form -->
+                    <div class="col-lg-7 reveal reveal-d1">
+                        <form id="contactForm" class="p-4 p-lg-5" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="formName" placeholder="John Doe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="formEmail" placeholder="john@example.com" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Service Needed</label>
+                                    <select class="form-select" id="formService">
+                                        <option value="" selected disabled>Select a service</option>
+                                        <option>Web Development</option>
+                                        <option>UI/UX Design</option>
+                                        <option>Brand Identity</option>
+                                        <option>Digital Marketing</option>
+                                        <option>Content Creation</option>
+                                        <option>Photography</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Budget Range</label>
+                                    <select class="form-select" id="formBudget">
+                                        <option value="" selected disabled>Select budget</option>
+                                        <option>Under $1,000</option>
+                                        <option>$1,000 – $5,000</option>
+                                        <option>$5,000 – $10,000</option>
+                                        <option>$10,000+</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Project Details</label>
+                                    <textarea class="form-control" id="formMessage" rows="5" placeholder="Tell me about your project, goals, and timeline..." required></textarea>
+                                </div>
+                                <div class="col-12 mt-3">
+                                    <button type="submit" class="btn-primary-custom w-100 justify-content-center" style="padding:1rem;">
+                                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Booking Calendar -->
+                    <div class="col-lg-5 reveal reveal-d2">
+                        <div class="p-4 p-lg-5" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);">
+                            <h3 style="font-size:1.15rem;margin-bottom:0.25rem;">Book a Discovery Call</h3>
+                            <p style="color:var(--fg-muted);font-size:0.85rem;margin-bottom:1.25rem;">Select a date and time that works for you.</p>
+                            <div class="calendar-header">
+                                <button class="calendar-nav" id="calPrev" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></button>
+                                <span id="calTitle" style="font-weight:600;font-size:0.95rem;"></span>
+                                <button class="calendar-nav" id="calNext" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-grid" id="calGrid"></div>
+                            <div id="timeSlotsWrap" style="display:none;">
+                                <p style="font-size:0.78rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg-muted);margin-top:1.25rem;margin-bottom:0.5rem;">Available Times</p>
+                                <div class="time-slots" id="timeSlots"></div>
+                                <button class="btn-primary-custom w-100 justify-content-center mt-3" id="bookBtn" style="padding:0.7rem;font-size:0.9rem;" disabled>
+                                    <i class="fa-regular fa-calendar-check"></i> Confirm Booking
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Contact Info Cards -->
+                        <div class="row g-3 mt-2">
+                            <div class="col-6">
+                                <div class="p-3" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);text-align:center;">
+                                    <i class="fa-solid fa-envelope" style="color:var(--accent);font-size:1.1rem;margin-bottom:0.4rem;display:block;"></i>
+                                    <span style="font-size:0.75rem;color:var(--fg-muted);">Email</span>
+                                    <div style="font-size:0.82rem;font-weight:600;margin-top:0.15rem;">hello@hub.dev</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3" style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);text-align:center;">
+                                    <i class="fa-solid fa-location-dot" style="color:var(--accent);font-size:1.1rem;margin-bottom:0.4rem;display:block;"></i>
+                                    <span style="font-size:0.75rem;color:var(--fg-muted);">Location</span>
+                                    <div style="font-size:0.82rem;font-weight:600;margin-top:0.15rem;">Remote, Worldwide</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer style="background:var(--bg-alt);border-top:1px solid var(--border);padding:4rem 0 0;">
+        <div class="container">
+            <div class="row g-4 pb-4" style="border-bottom:1px solid var(--border);">
+                <div class="col-lg-4">
+                    <a href="#" style="font-family:var(--font-display);font-size:1.5rem;font-weight:900;color:var(--fg);letter-spacing:-0.02em;display:inline-block;margin-bottom:1rem;">
+                        Freelancer<span style="color:var(--accent)">Hub</span>
+                    </a>
+                    <p style="color:var(--fg-muted);font-size:0.9rem;max-width:300px;margin-bottom:1.25rem;">
+                        Empowering independent professionals to showcase their skills, attract ideal clients, and build thriving careers on their own terms.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon" aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+                        <a href="#" class="social-icon" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h4 style="font-size:0.9rem;margin-bottom:1.25rem;">Navigation</h4>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="#services" class="footer-link">Services</a>
+                        <a href="#portfolio" class="footer-link">Portfolio</a>
+                        <a href="#testimonials" class="footer-link">Testimonials</a>
+                        <a href="#blog" class="footer-link">Blog</a>
+                        <a href="#contact" class="footer-link">Contact</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h4 style="font-size:0.9rem;margin-bottom:1.25rem;">Services</h4>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="#" class="footer-link">Web Development</a>
+                        <a href="#" class="footer-link">UI/UX Design</a>
+                        <a href="#" class="footer-link">Brand Identity</a>
+                        <a href="#" class="footer-link">Digital Marketing</a>
+                        <a href="#" class="footer-link">Content Creation</a>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <h4 style="font-size:0.9rem;margin-bottom:1.25rem;">Stay Updated</h4>
+                    <p style="color:var(--fg-muted);font-size:0.85rem;margin-bottom:1rem;">Get insights on freelancing, design, and growing your brand delivered to your inbox.</p>
+                    <form id="newsletterForm" class="d-flex gap-2">
+                        <input type="email" class="form-control" placeholder="Your email" required style="flex:1;padding:0.6rem 0.85rem;font-size:0.85rem;">
+                        <button type="submit" class="btn-primary-custom" style="padding:0.6rem 1rem;white-space:nowrap;font-size:0.85rem;">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2" style="padding:1.5rem 0;font-size:0.8rem;color:var(--fg-muted);">
+                <span>2025 FreelancerHub. All rights reserved.</span>
+                <div class="d-flex gap-3">
+                    <a href="#" class="footer-link" style="font-size:0.8rem;">Privacy Policy</a>
+                    <a href="#" class="footer-link" style="font-size:0.8rem;">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Lightbox ===== -->
+    <div class="lightbox-overlay" id="lightbox" role="dialog" aria-label="Image lightbox">
+        <button class="lightbox-close" id="lbClose" aria-label="Close lightbox"><i class="fa-solid fa-xmark"></i></button>
+        <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+        <img class="lightbox-img" id="lbImg" src="" alt="">
+        <div class="lightbox-info">
+            <div id="lbTitle" style="font-family:var(--font-display);font-size:1.15rem;font-weight:600;"></div>
+            <div id="lbDesc" style="font-size:0.85rem;opacity:0.6;margin-top:0.25rem;"></div>
+        </div>
+    </div>
+
+    <!-- ===== Toast ===== -->
+    <div class="toast-notification" id="toast"></div>
+
+    <!-- ===== Back to Top ===== -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- ===== Customization Panel ===== -->
+    <button class="customize-trigger" id="customizeTrigger" aria-label="Customize site"><i class="fa-solid fa-gear"></i></button>
+    <div class="customize-backdrop" id="customizeBackdrop"></div>
+    <div class="customize-panel" id="customizePanel">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h3 style="font-size:1.1rem;margin:0;">Customize</h3>
+            <button id="customizeClose" style="background:none;border:none;color:var(--fg-muted);cursor:pointer;font-size:1.1rem;padding:4px;" aria-label="Close panel"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p style="color:var(--fg-muted);font-size:0.8rem;margin-bottom:0.5rem;">Adjust the look and feel to match your brand.</p>
+
+        <label for="accentPicker">Accent Color</label>
+        <input type="color" id="accentPicker" value="#d4a853">
+
+        <label for="fontPicker">Display Font</label>
+        <select id="fontPicker">
+            <option value="'Playfair Display', serif">Playfair Display</option>
+            <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
+            <option value="'Syne', sans-serif">Syne</option>
+            <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+            <option value="'DM Serif Display', serif">DM Serif Display</option>
+        </select>
+
+        <label for="bodyFontPicker">Body Font</label>
+        <select id="bodyFontPicker">
+            <option value="'DM Sans', sans-serif">DM Sans</option>
+            <option value="'Outfit', sans-serif">Outfit</option>
+            <option value="'Sora', sans-serif">Sora</option>
+            <option value="'Manrope', sans-serif">Manrope</option>
+        </select>
+
+        <label for="radiusPicker">Border Radius: <span id="radiusValue">12</span>px</label>
+        <input type="range" id="radiusPicker" min="0" max="28" value="12">
+
+        <label>Theme</label>
+        <div class="d-flex gap-2">
+            <button class="btn-outline-custom flex-1 justify-content-center" id="themeDark" style="padding:0.5rem;font-size:0.82rem;border-color:var(--accent);color:var(--accent);">Dark</button>
+            <button class="btn-outline-custom flex-1 justify-content-center" id="themeLight" style="padding:0.5rem;font-size:0.82rem;">Light</button>
+        </div>
+
+        <button class="btn-outline-custom w-100 justify-content-center mt-4" id="resetCustom" style="padding:0.6rem;font-size:0.85rem;">
+            <i class="fa-solid fa-rotate-left"></i> Reset to Default
+        </button>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    /* ===================================================================
+       Freelancer Hub — Main JavaScript
+       =================================================================== */
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // ===== Hero Canvas Animation =====
+        const canvas = document.getElementById('heroCanvas');
+        const ctx = canvas.getContext('2d');
+        let shapes = [];
+        let mouseX = 0, mouseY = 0;
+        let canvasW, canvasH;
+
+        function resizeCanvas() {
+            canvasW = canvas.width = canvas.offsetWidth;
+            canvasH = canvas.height = canvas.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // Track mouse for parallax
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        // Shape class for geometric elements
+        class GeoShape {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvasW;
+                this.y = Math.random() * canvasH;
+                this.size = Math.random() * 30 + 10;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.008;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.2 + 0.05;
+                this.type = ['hexagon', 'triangle', 'diamond', 'circle'][Math.floor(Math.random() * 4)];
+                this.depth = Math.random() * 0.5 + 0.5; // parallax depth factor
+            }
+            draw() {
+                const px = this.x + mouseX * 15 * this.depth;
+                const py = this.y + mouseY * 15 * this.depth;
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(this.rotation);
+                ctx.strokeStyle = `rgba(212, 168, 83, ${this.opacity})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                const s = Math.max(1, this.size);
+                if (this.type === 'hexagon') {
+                    for (let i = 0; i < 6; i++) {
+                        const angle = (Math.PI / 3) * i - Math.PI / 6;
+                        const method = i === 0 ? 'moveTo' : 'lineTo';
+                        ctx[method](Math.cos(angle) * s, Math.sin(angle) * s);
+                    }
+                    ctx.closePath();
+                } else if (this.type === 'triangle') {
+                    for (let i = 0; i < 3; i++) {
+                        const angle = (Math.PI * 2 / 3) * i - Math.PI / 2;
+                        const method = i === 0 ? 'moveTo' : 'lineTo';
+                        ctx[method](Math.cos(angle) * s, Math.sin(angle) * s);
+                    }
+                    ctx.closePath();
+                } else if (this.type === 'diamond') {
+                    ctx.moveTo(0, -s);
+                    ctx.lineTo(s * 0.6, 0);
+                    ctx.lineTo(0, s);
+                    ctx.lineTo(-s * 0.6, 0);
+                    ctx.closePath();
+                } else {
+                    ctx.arc(0, 0, s, 0, Math.PI * 2);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.rotation += this.rotSpeed;
+                if (this.x < -50) this.x = canvasW + 50;
+                if (this.x > canvasW + 50) this.x = -50;
+                if (this.y < -50) this.y = canvasH + 50;
+                if (this.y > canvasH + 50) this.y = -50;
+            }
+        }
+
+        // Create shapes
+        const shapeCount = Math.min(30, Math.floor(window.innerWidth / 50));
+        for (let i = 0; i < shapeCount; i++) shapes.push(new GeoShape());
+
+        // Draw connecting lines between nearby shapes
+        function drawConnections() {
+            const maxDist = 180;
+            for (let i = 0; i < shapes.length; i++) {
+                for (let j = i + 1; j < shapes.length; j++) {
+                    const a = shapes[i], b = shapes[j];
+                    const ax = a.x + mouseX * 15 * a.depth;
+                    const ay = a.y + mouseY * 15 * a.depth;
+                    const bx = b.x + mouseX * 15 * b.depth;
+                    const by = b.y + mouseY * 15 * b.depth;
+                    const dx = ax - bx, dy = ay - by;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * 0.08;
+                        ctx.strokeStyle = `rgba(212, 168, 83, ${alpha})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(ax, ay);
+                        ctx.lineTo(bx, by);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        // Animation loop
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvasW, canvasH);
+            shapes.forEach(s => { s.update(); s.draw(); });
+            drawConnections();
+            requestAnimationFrame(animateCanvas);
+        }
+        // Respect reduced motion
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            animateCanvas();
+        } else {
+            shapes.forEach(s => s.draw());
+            drawConnections();
+        }
+
+        // ===== Navigation Scroll Behavior =====
+        const nav = document.getElementById('siteNav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+            document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+        });
+
+        // ===== Mobile Menu =====
+        const mobileMenu = document.getElementById('mobileMenu');
+        document.getElementById('hamburgerBtn').addEventListener('click', () => mobileMenu.classList.add('open'));
+        document.getElementById('mobileClose').addEventListener('click', () => mobileMenu.classList.remove('open'));
+        mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+
+        // ===== Scroll Reveal (Intersection Observer) =====
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ===== Counter Animation for Stats =====
+        let countersAnimated = false;
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    document.querySelectorAll('.stat-number').forEach(el => {
+                        const target = parseInt(el.dataset.target);
+                        const suffix = el.dataset.suffix || '';
+                        const duration = 2000;
+                        const startTime = performance.now();
+                        function updateCounter(now) {
+                            const progress = Math.min((now - startTime) / duration, 1);
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            el.textContent = Math.floor(eased * target) + suffix;
+                            if (progress < 1) requestAnimationFrame(updateCounter);
+                        }
+                        requestAnimationFrame(updateCounter);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        const statSection = document.querySelector('.stat-card');
+        if (statSection) counterObserver.observe(statSection.closest('section'));
+
+        // ===== Portfolio Filter =====
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('#portfolioGrid > [data-category]');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                portfolioItems.forEach(item => {
+                    const show = filter === 'all' || item.dataset.category === filter;
+                    item.style.display = show ? '' : 'none';
+                    if (show) {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        requestAnimationFrame(() => {
+                            item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        });
+                    }
+                });
+            });
+        });
+
+        // ===== Lightbox =====
+        const portfolioData = [
+            { img: 'https://picsum.photos/seed/proj-ecom/1200/800.jpg', title: 'E-Commerce Platform', desc: 'Full-stack marketplace' },
+            { img: 'https://picsum.photos/seed/proj-restaurant/800/1200.jpg', title: 'Savor Restaurant', desc: 'Complete rebrand' },
+            { img: 'https://picsum.photos/seed/proj-portfolio/1200/800.jpg', title: 'Architect Portfolio', desc: 'Minimal showcase site' },
+            { img: 'https://picsum.photos/seed/proj-product/1200/800.jpg', title: 'Luxe Skincare Line', desc: 'Product shoot & retouch' },
+            { img: 'https://picsum.photos/seed/proj-mobile/800/1200.jpg', title: 'FinTech Mobile App', desc: 'iOS & Android design' },
+            { img: 'https://picsum.photos/seed/proj-fashion/1200/800.jpg', title: 'Autumn Campaign', desc: 'Editorial fashion shoot' }
+        ];
+        let lbIndex = 0;
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lbImg');
+        const lbTitle = document.getElementById('lbTitle');
+        const lbDesc = document.getElementById('lbDesc');
+
+        function openLightbox(idx) {
+            lbIndex = idx;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        function updateLightbox() {
+            const d = portfolioData[lbIndex];
+            lbImg.src = d.img;
+            lbImg.alt = d.title;
+            lbTitle.textContent = d.title;
+            lbDesc.textContent = d.desc;
+        }
+
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('click', () => openLightbox(parseInt(item.dataset.index)));
+        });
+        document.getElementById('lbClose').addEventListener('click', closeLightbox);
+        document.getElementById('lbPrev').addEventListener('click', () => {
+            lbIndex = (lbIndex - 1 + portfolioData.length) % portfolioData.length;
+            updateLightbox();
+        });
+        document.getElementById('lbNext').addEventListener('click', () => {
+            lbIndex = (lbIndex + 1) % portfolioData.length;
+            updateLightbox();
+        });
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + portfolioData.length) % portfolioData.length; updateLightbox(); }
+            if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % portfolioData.length; updateLightbox(); }
+        });
+
+        // ===== Testimonials Slider =====
+        const testTrack = document.getElementById('testimonialTrack');
+        const testDots = document.getElementById('testDots');
+        const totalSlides = testTrack.children.length;
+        let currentSlide = 0;
+
+        // Create dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'testimonial-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            dot.addEventListener('click', () => goToSlide(i));
+            testDots.appendChild(dot);
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            testTrack.style.transform = `translateX(-${idx * 100}%)`;
+            testDots.querySelectorAll('.testimonial-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+        document.getElementById('testPrev').addEventListener('click', () => goToSlide((currentSlide - 1 + totalSlides) % totalSlides));
+        document.getElementById('testNext').addEventListener('click', () => goToSlide((currentSlide + 1) % totalSlides));
+
+        // Auto-play
+        let testAutoPlay = setInterval(() => goToSlide((currentSlide + 1) % totalSlides), 5500);
+        const testSection = document.getElementById('testimonials');
+        testSection.addEventListener('mouseenter', () => clearInterval(testAutoPlay));
+        testSection.addEventListener('mouseleave', () => {
+            testAutoPlay = setInterval(() => goToSlide((currentSlide + 1) % totalSlides), 5500);
+        });
+
+        // ===== Booking Calendar =====
+        let calDate = new Date();
+        let selectedDate = null;
+        let selectedTime = null;
+        const calGrid = document.getElementById('calGrid');
+        const calTitle = document.getElementById('calTitle');
+        const timeSlotsWrap = document.getElementById('timeSlotsWrap');
+        const timeSlotsEl = document.getElementById('timeSlots');
+        const bookBtn = document.getElementById('bookBtn');
+        const timeOptions = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'];
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        function renderCalendar() {
+            const year = calDate.getFullYear();
+            const month = calDate.getMonth();
+            calTitle.textContent = `${monthNames[month]} ${year}`;
+            calGrid.innerHTML = '';
+
+            // Day headers
+            ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => {
+                const el = document.createElement('div');
+                el.className = 'calendar-day-header';
+                el.textContent = d;
+                calGrid.appendChild(el);
+            });
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            // Empty cells before first day
+            for (let i = 0; i < firstDay; i++) {
+                const el = document.createElement('div');
+                el.className = 'calendar-day empty';
+                calGrid.appendChild(el);
+            }
+
+            // Day cells
+            for (let d = 1; d <= daysInMonth; d++) {
+                const el = document.createElement('div');
+                el.className = 'calendar-day';
+                el.textContent = d;
+                const thisDate = new Date(year, month, d);
+                thisDate.setHours(0, 0, 0, 0);
+
+                if (thisDate < today) {
+                    el.classList.add('disabled');
+                } else {
+                    if (thisDate.getTime() === today.getTime()) el.classList.add('today');
+                    if (selectedDate && thisDate.getTime() === selectedDate.getTime()) el.classList.add('selected');
+                    el.addEventListener('click', () => selectDate(thisDate));
+                }
+                calGrid.appendChild(el);
+            }
+
+            // If a date is already selected, show time slots
+            if (selectedDate) renderTimeSlots();
+        }
+
+        function selectDate(date) {
+            selectedDate = date;
+            selectedTime = null;
+            renderCalendar();
+            timeSlotsWrap.style.display = 'block';
+            bookBtn.disabled = true;
+        }
+
+        function renderTimeSlots() {
+            timeSlotsEl.innerHTML = '';
+            timeOptions.forEach(t => {
+                const btn = document.createElement('button');
+                btn.className = 'time-slot';
+                btn.textContent = t;
+                if (selectedTime === t) btn.classList.add('selected');
+                btn.addEventListener('click', () => {
+                    selectedTime = t;
+                    renderTimeSlots();
+                    bookBtn.disabled = false;
+                });
+                timeSlotsEl.appendChild(btn);
+            });
+        }
+
+        document.getElementById('calPrev').addEventListener('click', () => {
+            calDate.setMonth(calDate.getMonth() - 1);
+            renderCalendar();
+        });
+        document.getElementById('calNext').addEventListener('click', () => {
+            calDate.setMonth(calDate.getMonth() + 1);
+            renderCalendar();
+        });
+
+        bookBtn.addEventListener('click', () => {
+            if (selectedDate && selectedTime) {
+                const dateStr = selectedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+                showToast(`Booking confirmed for ${dateStr} at ${selectedTime}`);
+                selectedDate = null;
+                selectedTime = null;
+                timeSlotsWrap.style.display = 'none';
+                renderCalendar();
+            }
+        });
+
+        renderCalendar();
+
+        // ===== Contact Form =====
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('formName').value.trim();
+            const email = document.getElementById('formEmail').value.trim();
+            const message = document.getElementById('formMessage').value.trim();
+            if (!name || !email || !message) {
+                showToast('Please fill in all required fields.');
+                return;
+            }
+            showToast(`Thank you, ${name}! Your message has been sent successfully.`);
+            e.target.reset();
+        });
+
+        // ===== Newsletter Form =====
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('You\'re subscribed! Welcome aboard.');
+            e.target.reset();
+        });
+
+        // ===== Toast Notification =====
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // ===== Back to Top =====
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== Smooth Scroll for Anchor Links =====
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = nav.offsetHeight + 16;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== Active Nav Link on Scroll =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 120;
+                if (window.scrollY >= top) current = section.id;
+            });
+            document.querySelectorAll('.nav-link-custom').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+            });
+        });
+
+        // ===== Customization Panel =====
+        const panel = document.getElementById('customizePanel');
+        const backdrop = document.getElementById('customizeBackdrop');
+
+        function openPanel() { panel.classList.add('open'); backdrop.classList.add('active'); }
+        function closePanel() { panel.classList.remove('open'); backdrop.classList.remove('active'); }
+
+        document.getElementById('customizeTrigger').addEventListener('click', openPanel);
+        document.getElementById('customizeClose').addEventListener('click', closePanel);
+        backdrop.addEventListener('click', closePanel);
+
+        // Accent color
+        document.getElementById('accentPicker').addEventListener('input', (e) => {
+            const color = e.target.value;
+            document.documentElement.style.setProperty('--accent', color);
+            // Derive a lighter version
+            const r = parseInt(color.slice(1, 3), 16);
+            const g = parseInt(color.slice(3, 5), 16);
+            const b = parseInt(color.slice(5, 7), 16);
+            const lighten = (c) => Math.min(255, c + 40);
+            document.documentElement.style.setProperty('--accent-light', `rgb(${lighten(r)},${lighten(g)},${lighten(b)})`);
+            const darken = (c) => Math.max(0, c - 30);
+            document.documentElement.style.setProperty('--accent-dark', `rgb(${darken(r)},${darken(g)},${darken(b)})`);
+        });
+
+        // Display font
+        document.getElementById('fontPicker').addEventListener('change', (e) => {
+            const font = e.target.value;
+            document.documentElement.style.setProperty('--font-display', font);
+            // Load the font dynamically
+            const family = font.split(',')[0].replace(/'/g, '').trim();
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:wght@400;600;700;900&display=swap`;
+            document.head.appendChild(link);
+        });
+
+        // Body font
+        document.getElementById('bodyFontPicker').addEventListener('change', (e) => {
+            const font = e.target.value;
+            document.documentElement.style.setProperty('--font-body', font);
+            const family = font.split(',')[0].replace(/'/g, '').trim();
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:wght@300;400;500;600;700&display=swap`;
+            document.head.appendChild(link);
+        });
+
+        // Border radius
+        document.getElementById('radiusPicker').addEventListener('input', (e) => {
+            const val = e.target.value;
+            document.documentElement.style.setProperty('--radius', val + 'px');
+            document.documentElement.style.setProperty('--radius-sm', Math.max(0, val - 4) + 'px');
+            document.documentElement.style.setProperty('--radius-lg', (parseInt(val) + 8) + 'px');
+            document.getElementById('radiusValue').textContent = val;
+        });
+
+        // Theme toggle
+        document.getElementById('themeDark').addEventListener('click', () => {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeDark').style.borderColor = 'var(--accent)';
+            document.getElementById('themeDark').style.color = 'var(--accent)';
+            document.getElementById('themeLight').style.borderColor = '';
+            document.getElementById('themeLight').style.color = '';
+        });
+        document.getElementById('themeLight').addEventListener('click', () => {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.getElementById('themeLight').style.borderColor = 'var(--accent)';
+            document.getElementById('themeLight').style.color = 'var(--accent)';
+            document.getElementById('themeDark').style.borderColor = '';
+            document.getElementById('themeDark').style.color = '';
+        });
+
+        // Reset
+        document.getElementById('resetCustom').addEventListener('click', () => {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.style.setProperty('--accent', '#d4a853');
+            document.documentElement.style.setProperty('--accent-light', '#e8c876');
+            document.documentElement.style.setProperty('--accent-dark', '#b08a3a');
+            document.documentElement.style.setProperty('--font-display', "'Playfair Display', serif");
+            document.documentElement.style.setProperty('--font-body', "'DM Sans', sans-serif");
+            document.documentElement.style.setProperty('--radius', '12px');
+            document.documentElement.style.setProperty('--radius-sm', '8px');
+            document.documentElement.style.setProperty('--radius-lg', '20px');
+            document.getElementById('accentPicker').value = '#d4a853';
+            document.getElementById('fontPicker').value = "'Playfair Display', serif";
+            document.getElementById('bodyFontPicker').value = "'DM Sans', sans-serif";
+            document.getElementById('radiusPicker').value = 12;
+            document.getElementById('radiusValue').textContent = '12';
+            document.getElementById('themeDark').style.borderColor = 'var(--accent)';
+            document.getElementById('themeDark').style.color = 'var(--accent)';
+            document.getElementById('themeLight').style.borderColor = '';
+            document.getElementById('themeLight').style.color = '';
+            showToast('Settings reset to default.');
+        });
+
+    }); // End DOMContentLoaded
+    </script>
+</body>
+</html>
